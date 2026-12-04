@@ -376,18 +376,6 @@ else()
   set(vector "-DVECGEOM_VECTOR=native")
 endif()
 
-list(APPEND packages vecgeom)
-set(vecgeom_version "v2.0.0")
-ExternalProject_Add(vecgeom
-  GIT_REPOSITORY https://gitlab.cern.ch/VecGeom/VecGeom GIT_TAG ${vecgeom_version}
-  ${CMAKE_DEFAULT_ARGS} CMAKE_ARGS
-    "-DVECGEOM_BACKEND=vc"
-    "-DVECGEOM_BUILTIN_VECCORE=ON"
-    ${vector}
-  DEPENDS vc ${extract_source_cache_target}
-  ${LOG_TO_FILE}
-)
-
 
 list(APPEND packages geant4)
 set(geant4_version "11.4.0")
@@ -473,7 +461,6 @@ ExternalProject_Add(root
     "-Dtmva=ON"
     "-Dvc=ON"
     "-Dvdt=OFF"
-    "-Dvecgeom=ON"
     "-Dxml=ON"
     "-Dxrootd=ON"
     "-Dx11=${root_x11}"
@@ -483,12 +470,12 @@ ExternalProject_Add(root
     ${root_builtin_nlohmannjson}
     ${root_cocoa}
   UPDATE_DISCONNECTED ON
-  PATCH_COMMAND ${patch} -p1 -i "${CMAKE_SOURCE_DIR}/legacy/root/fix_macos_sdk_mismatch.patch"
-  COMMAND ${patch} -p1 -i "${CMAKE_SOURCE_DIR}/legacy/root/fix_macos_sdk_for_rootcling.patch"
-  COMMAND ${patch} -p1 -i "${CMAKE_SOURCE_DIR}/legacy/root/fix_rpath_info.patch"
-  COMMAND ${patch} -p1 -i "${CMAKE_SOURCE_DIR}/legacy/root/backports_macos_sdk_26_4_from_root.patch"
-  COMMAND ${patch} -p1 -i "${CMAKE_SOURCE_DIR}/legacy/root/fix_cmake_44.patch"
-  DEPENDS pythia8 vc vecgeom ${extract_source_cache_target}
+  # PATCH_COMMAND ${patch} -p1 -i "${CMAKE_SOURCE_DIR}/legacy/root/fix_macos_sdk_mismatch.patch"
+  # COMMAND ${patch} -p1 -i "${CMAKE_SOURCE_DIR}/legacy/root/fix_macos_sdk_for_rootcling.patch"
+  # COMMAND ${patch} -p1 -i "${CMAKE_SOURCE_DIR}/legacy/root/fix_rpath_info.patch"
+  # COMMAND ${patch} -p1 -i "${CMAKE_SOURCE_DIR}/legacy/root/backports_macos_sdk_26_4_from_root.patch"
+  # COMMAND ${patch} -p1 -i "${CMAKE_SOURCE_DIR}/legacy/root/fix_cmake_44.patch"
+  DEPENDS pythia8 vc ${extract_source_cache_target}
   ${LOG_TO_FILE}
 )
 
